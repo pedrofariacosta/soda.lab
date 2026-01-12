@@ -1,0 +1,163 @@
+/* importando as fontes do google pra deixar o visual mais moderno e imponente */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  /* aqui guardo as cores principais pra facilitar se eu quiser trocar o tema depois */
+  --background1: #EA3D41;
+  --background2: #2D5643;
+  --background3: #E7A043;
+
+  /* variáveis de posição que ajudam a controlar o alinhamento em diferentes telas */
+  --title-top: 36%;
+  --soda-top: 60%;
+  --fruit-top: 50%;
+}
+
+/* limpando as margens e paddings padrão que o navegador coloca por teimosia */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden; /* travando a rolagem pra nada vazar da tela principal */
+  background-color: #333; /* cor de fundo de segurança caso as imagens demorem a carregar */
+}
+
+/* cada slide do refrigerante começa invisível e ocupando a tela toda */
+.item {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease-in-out, visibility 0.8s;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+/* quando o slide recebe a classe active ele aparece e ganha prioridade na camada */
+.item.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 10;
+}
+
+/* aplicando as cores de fundo dinâmicas baseadas no id de cada fruta */
+#strawberry { background-color: var(--background1); }
+#avocato { background-color: var(--background2); }
+#orange { background-color: var(--background3); }
+
+/* o texto gigante que fica ao fundo com aquele efeito de mesclagem suave */
+.item .title {
+  font-size: 12rem;
+  color: #ffffff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 900;
+  text-align: center;
+  z-index: 1;
+  mix-blend-mode: soft-light;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: absolute;
+  left: 50%;
+  top: var(--title-top);
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+/* estilizando a lata centralizada e colocando uma sombra pra dar volume */
+.item .soda {
+  z-index: 2;
+  width: 20%;
+  position: absolute;
+  left: 50%;
+  top: var(--soda-top);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.3));
+}
+
+/* as frutas que ficam "voando" no fundo preenchendo o espaço vazio */
+.item .fruit {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover; /* faz a imagem cobrir tudo sem ficar achatada ou esticada */
+  z-index: 3;
+  position: absolute;
+  left: 50%;
+  top: var(--fruit-top);
+  transform: translate(-50%, -50%);
+  pointer-events: none; /* pro mouse ignorar as frutas e conseguir clicar nos botões */
+}
+
+/* configurando as setinhas de navegação pra ficarem redondas e por cima de tudo */
+#prev, #next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background-color: #eee9;
+  border: 1px solid #eee9;
+  color: white;
+  font-size: x-large;
+  font-family: monospace;
+  cursor: pointer;
+  z-index: 100;
+  border-radius: 50%;
+  transition: all 0.3s ease-in-out;
+}
+
+#prev { left: 30px; }
+#next { right: 30px; }
+
+/* efeito de destaque quando passa o mouse no botão */
+#prev:hover, #next:hover {
+  background-color: #fff;
+  color: #000;
+  scale: 1.1;
+}
+
+/* animação que faz o nome do sabor subir e perder o desfoque ao entrar */
+@keyframes titleActive {
+  from { top: 50%; opacity: 0; filter: blur(10px); }
+  to { top: var(--title-top); opacity: 1; filter: blur(0); }
+}
+
+/* animação da lata vindo lá de baixo pra dar um impacto visual */
+@keyframes sodaActive {
+  from { top: 80%; opacity: 0; }
+  to { top: var(--soda-top); opacity: 1; }
+}
+
+/* ativando as animações apenas no slide que estiver com a classe active */
+.item.active .title { animation: titleActive 0.8s ease-in-out forwards; }
+.item.active .soda { animation: sodaActive 1s ease-in-out forwards; animation-delay: 0.1s; }
+
+/* ajustes finos pra garantir que o site não quebre em telas de celular */
+@media screen and (max-width: 768px) {
+  :root {
+    /* mudando as posições pra lata e o texto caberem melhor no mobile */
+    --title-top: 28%;
+    --soda-top: 55%;
+    --fruit-top: 50%;
+  }
+
+  .item .title { font-size: 20vw; }
+  .item .soda { width: 60%; }
+  .item .fruit { width: 200vw; }
+
+  /* jogando os botões pra baixo no celular pra facilitar o clique com o polegar */
+  #prev, #next {
+    top: auto;
+    bottom: 30px;
+    transform: none;
+  }
+
+  #prev { left: calc(50% - 60px); }
+  #next { right: calc(50% - 60px); }
+}
